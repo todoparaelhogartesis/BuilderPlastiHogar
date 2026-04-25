@@ -32,15 +32,16 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Build
-        run: npm run build
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
-          VITE_CLOUDFLARE_ACCOUNT_ID: ${{ secrets.VITE_CLOUDFLARE_ACCOUNT_ID }}
-          VITE_R2_ACCESS_KEY_ID: ${{ secrets.VITE_R2_ACCESS_KEY_ID }}
-          VITE_R2_SECRET_ACCESS_KEY: ${{ secrets.VITE_R2_SECRET_ACCESS_KEY }}
-          VITE_R2_BUCKET_NAME: ${{ secrets.VITE_R2_BUCKET_NAME }}
-          VITE_R2_PUBLIC_URL: ${{ secrets.VITE_R2_PUBLIC_URL }}
+        # Inyectamos los secretos como variables de entorno de sistema para el build de Vite
+        run: |
+          export VITE_SUPABASE_URL="${{ secrets.VITE_SUPABASE_URL }}"
+          export VITE_SUPABASE_ANON_KEY="${{ secrets.VITE_SUPABASE_ANON_KEY }}"
+          export VITE_CLOUDFLARE_ACCOUNT_ID="${{ secrets.VITE_CLOUDFLARE_ACCOUNT_ID }}"
+          export VITE_R2_ACCESS_KEY_ID="${{ secrets.VITE_R2_ACCESS_KEY_ID }}"
+          export VITE_R2_SECRET_ACCESS_KEY="${{ secrets.VITE_R2_SECRET_ACCESS_KEY }}"
+          export VITE_R2_BUCKET_NAME="${{ secrets.VITE_R2_BUCKET_NAME }}"
+          export VITE_R2_PUBLIC_URL="${{ secrets.VITE_R2_PUBLIC_URL }}"
+          npm run build
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Upload artifact
